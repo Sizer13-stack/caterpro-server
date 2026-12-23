@@ -1,7 +1,7 @@
 # CaterPro (server)
 Catering service management API: packages, bookings, pay-after-completion, role access, analytics, AI assistant.
 
-**Live URL:** add after deploying
+**Live URL:** https://caterpro-server-one.vercel.app
 **Packages:** express, mongodb, jose, stripe, zod, cors
 
 ## Run
