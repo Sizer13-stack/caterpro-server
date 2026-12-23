@@ -58,6 +58,7 @@ app.post('/api/assistant', async (req, res) => {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: message }] }] })
   });
+  if (!g.ok) console.error('Gemini error', g.status, await g.text());
   const reply = g.ok && (await g.json()).candidates?.[0]?.content?.parts?.map((p) => p.text).join('');
   if (!reply) fail(502, 'Assistant is unavailable, please try again');
   res.json({ reply });
