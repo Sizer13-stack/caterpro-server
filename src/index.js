@@ -9,6 +9,7 @@ import bookings from './bookings.js';
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }), express.json({ limit: '100kb' }));
 app.get('/', (req, res) => res.send('CaterPro API'));
+app.get('/api/health', (req, res) => res.json({ ok: true, time: new Date() }));
 app.use('/api/packages', packages);
 app.use('/api/bookings', bookings);
 
