@@ -23,3 +23,7 @@ export const auth = (...roles) => async (req, res, next) => {
   req.user = user;
   next();
 };
+col('packages').createIndex({ category: 1, pricePerPerson: 1 }).catch(() => {});
+col('bookings').createIndex({ customerId: 1 }).catch(() => {});
+col('bookings').createIndex({ managerId: 1 }).catch(() => {});
+col('transactions').createIndex({ transactionId: 1 }, { unique: true }).catch(() => {});
